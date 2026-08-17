@@ -1,0 +1,92 @@
+console.log("Hello Harry Potter!");
+
+const cards = document.querySelector("#cards");
+
+fetch("https://hp-api.onrender.com/api/characters")
+    .then((response) => response.json())
+    .then((data) => {
+
+        function createCharacterCard(character) {
+            // Skapar ett riktigt div-element
+            const card = document.createElement("div");
+            // Elementet får klassen character-card
+            card.classList.add("character-card");
+
+            const image = document.createElement("img");
+            // Om character.image finns, sätt bildens src till den.
+            if (character.image) {
+                image.src = character.image;
+                image.alt = character.name;
+                card.appendChild(image)
+            } else {
+                const noImage = document.createElement("p");
+
+                noImage.textContent = "No image available";
+
+                card.appendChild(noImage);
+            }
+
+            const name = document.createElement("h2");
+            // Lägger text i elementet
+            name.textContent = character.name;
+
+            const house = document.createElement("p");
+
+            house.textContent = character.house;
+
+            const readMoreButton = document.createElement("button");
+            readMoreButton.textContent = "Read more";
+
+            readMoreButton.addEventListener("click", () => {
+                if (details.style.display === "none") {
+                    details.style.display = "block";
+                    readMoreButton.textContent = "Close";
+                } else {
+                    details.style.display = "none";
+                    readMoreButton.textContent = "Read more";
+                }
+            });
+
+            const details = document.createElement("div");
+            details.classList.add("details");
+
+            const actor = document.createElement("p");
+
+            actor.textContent = character.actor;
+
+            const species = document.createElement("p");
+
+            species.textContent = character.species;
+
+            const patronus = document.createElement("p");
+
+            patronus.textContent = character.patronus;
+
+            const ancestry = document.createElement("p");
+
+            ancestry.textContent = character.ancestry;
+
+
+            // Placerar elementet på sidan            ;
+            card.appendChild(name);
+            card.appendChild(house);
+            card.appendChild(readMoreButton);
+            card.appendChild(details);
+            details.appendChild(actor);
+            details.appendChild(species);
+            details.appendChild(patronus);
+            details.appendChild(ancestry);
+
+            return card;
+        }
+
+        for (let i = 0; i < 10; i++) {
+
+            const card = createCharacterCard(data[i]);
+
+            cards.appendChild(card);
+
+        }
+
+
+    });

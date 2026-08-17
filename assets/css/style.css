@@ -1,0 +1,227 @@
+:root {
+  --primary-color: #5D1011;
+  --background-color: #FEECC8;
+  --font-family: 'Inter', sans-serif;
+  --font-color: #D9A02E;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100%;    
+    background-color: var(--background-color);
+    font-family: var(--font-family);
+}
+
+img {
+    /* max-width skapar responsiva bilder */
+    max-width: 100%;
+}
+
+/* All CSS som står utan media query kommer visas för mobil och 
+uppåt om den inte skrivs över */
+header {
+    background-color: var(--primary-color);
+    /* margin-bottom: 2rem; */
+    height: 100px;
+    display: flex;
+    align-items: center;
+}
+
+header .container {
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+}
+
+.mobile-menu-toggle {
+    /* Ta bort generell styling för en knapp */
+    background: none;
+    border: none;
+
+    /* Visa att den är klickbar */
+    cursor: pointer;
+
+    /* Positionera linjerna i knappen */
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    
+    position: absolute;
+    right: 20px;
+    z-index: 101;
+}
+
+.mobile-menu-toggle span {
+    /* Egenskaperna för linjerna */
+    width: 24px;
+    height: 3px;
+    background-color: var(--font-color);
+    border-radius: 2px;
+
+    /* För att göra en mjukare övergång */
+    transition: all 0.3s;
+}
+
+.mobile-menu-toggle.active span:nth-child(1){
+    transform: rotate(45deg) translate(5px, 6px);
+}
+
+.mobile-menu-toggle.active span:nth-child(2){
+    opacity: 0; 
+}
+
+.mobile-menu-toggle.active span:nth-child(3){
+    transform: rotate(-45deg) translate(5px, -7px);
+}
+
+header nav ul {
+    /* Tar bort list item punkten */
+    list-style: none;
+    display: flex;
+    gap: 60px;
+
+    /* Mobile styles för menyn */
+    position: fixed;
+    top: 0;
+    right: -100%;
+    flex-direction: column;
+    width: 100%;
+    background-color: var(--primary-color);
+    z-index: 100;
+
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+
+    /* Skapa en mjukare övergång för menyn när den går från 
+right: -100% till 0 */
+transition: right 0.6s;
+}
+
+
+header nav ul.active {
+    right: 0;
+}
+
+@media screen and (min-width:768px) {
+    .mobile-menu-toggle {
+        display: none;
+    }
+    
+    header nav ul {
+        /* Nollställer fixed position, static är standradvärdet i en webbläsare */
+      position: static;
+      background-color: transparent;
+      flex-direction: row;
+
+      /* Nollställer värdena för mobil som är 100 */
+      width: auto;
+      height: auto;
+    }
+}
+
+/* Dennna är skapad för att kunna återanvändas på fler ställen på hemsidan där man
+ vill att innehållet ska hållas centrerat och inte hela vägen ut till skärmens 
+ kanter */
+.container {
+    /* border: 1px solid yellow; */
+    /* Containern får ALDRIG bli större än 90% av skärmen */
+    width: 90%;
+    /* Om skärmen är större än 1240px så får ändå inte 
+    containern bli större än 1240px */
+    max-width: 1240px;
+
+    /* Ett sätt att centrera en div */
+     margin: 0 auto;
+
+    /* Flex för att kunna hantera kolumner */
+    display: flex;
+    /* Column för att de ska lägga sig uppe på varandra */
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+header nav ul li a {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--light-blue);
+    /* Tar bort understrecket på länkar */
+    text-decoration: none;
+}
+
+.content-container {
+    width: 90%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.character-card {
+    background-color: #FFF3D6;
+    border: 1px solid var(--primary-color);
+    padding: 0.75rem;
+}
+
+.character-card h2 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+}
+
+.character-card p {
+    margin: 0.25rem 0;
+     font-size: 0.9rem;
+}
+
+.character-card img {
+    /* Bilden fyller kortets bredd */
+    width: 100%;
+    /* Alla bilder får samma höjd */
+    height: 220px;
+    /* Hela bildytan fylls - bilden behåller sina proportioner, men beskärs om det behövs */
+    object-fit: cover;
+}
+
+.details {
+    display: none;
+}
+
+#cards {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 2rem;
+}
+
+footer {
+  background-color: var(--primary-color);
+  height: 6rem;
+   display: flex;
+   align-items: center;  
+   }
+
+footer .container { 
+  justify-content: space-between;  
+  padding: 1rem;
+  font-size: 12px;
+  color: var(--font-color);
+}
+
+
+/* Denna CSS:en kommer bara att visas för skärmar som är över 768px */
+    @media screen and (min-width: 768px) {
+        .container {
+            flex-direction: row;
+    }
+
+   .card-image {
+    /* Desktop hight för bilder är 420px */
+   height: 420px;
+}
+}

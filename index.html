@@ -1,11 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Harry Potter API</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/script.js" defer></script>
 </head>
+
 <body>
-    
+    <header>
+        <div class="container">
+            <div class="logotype">
+                <img src="assets/images/logo.svg" alt="Harry Potter Logo">
+            </div>
+            <!-- ID:t på knappen används av javascript -->
+            <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#"></a>Characters</li>
+                    <li><a href="#"></a>Houses</li>
+                    <li><a href="#"></a>About</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-container">
+
+            <h1>Discover Magic</h1>
+
+            <div id="cards"></div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Data retrieved from HP-API.</p>
+        </div>
+    </footer>
+
 </body>
+
 </html>
