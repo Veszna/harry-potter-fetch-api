@@ -79,15 +79,20 @@ fetch("https://hp-api.onrender.com/api/characters")
 
             return card;
         }
+
+        const searchForm = document.querySelector("#searchForm");
+
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const searchInput = document.querySelector("#searchInput");
+            const searchTerm = searchInput.value.trim().toLowerCase();
+
+            const character = data.find((character) => {
+                return character.name.toLowerCase() === searchTerm;
+            });
+
+            console.log(character);
+        });
+
     });
-
-const searchForm = document.querySelector("#searchForm");
-
-searchForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const searchInput = document.querySelector("#searchInput");
-    const searchTerm = searchInput.value.trim().toLowerCase();
-
-    console.log(searchTerm);
-});
