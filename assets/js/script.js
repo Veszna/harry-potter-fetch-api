@@ -92,7 +92,12 @@ fetch("https://hp-api.onrender.com/api/characters")
                 return character.name.toLowerCase() === searchTerm;
             });
 
-            console.log(character);
+            cards.innerHTML = "";
+
+            if (character) {
+                const card = createCharacterCard(character);
+                cards.appendChild(card);
+            }
         });
 
     });
