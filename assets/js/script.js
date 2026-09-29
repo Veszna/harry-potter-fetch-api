@@ -79,14 +79,6 @@ fetch("https://hp-api.onrender.com/api/characters")
 
             return card;
         }
-
-        for (let i = 0; i < 10; i++) {
-
-            const card = createCharacterCard(data[i]);
-
-            cards.appendChild(card);
-
-        }
     });
 
 const searchForm = document.querySelector("#searchForm");
@@ -95,5 +87,7 @@ searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const searchInput = document.querySelector("#searchInput");
-    console.log(searchInput.value);
+    const searchTerm = searchInput.value.trim().toLowerCase();
+
+    console.log(searchTerm);
 });
