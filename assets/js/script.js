@@ -12,21 +12,48 @@ async function request(path) {
 console.log("Hello Harry Potter!");
 
 const cards = document.querySelector("#cards");
-const loadCharactersButton = document.querySelector("#loadCharacters");
 
-loadCharactersButton.addEventListener("click", async () => {
+let characterCount = 0;
+
+const loadCharactersButton = document.querySelector("#loadCharacters");
+const loadMoreButton = document.querySelector("#loadMore");
+
+
+async function loadCharacters() {
     const data = await request(
         "https://hp-api.onrender.com/api/characters"
     );
 
-    const characters = data.slice(0, 12);
+    const charactersWithImages = data.filter((character) => character.image);
+    const characters = charactersWithImages.slice(characterCount, characterCount + 12);
 
-    cards.innerHTML = "";
+    // if (characters.length === 0) {
+    //     loadMoreButton.disabled = true;
+    //     return;
+    // }
 
     characters.forEach((character) => {
         const card = createCharacterCard(character);
         cards.appendChild(card);
     });
+
+    characterCount += 12;
+
+    if (characters.length < 12) {
+        loadMoreButton.disabled = true;
+
+        const endMessage = document.createElement("p");
+        endMessage.textContent = "You have discovered all available characters.";
+        cards.appendChild(endMessage);
+    }
+}
+
+loadCharactersButton.addEventListener("click", () => {
+    loadCharacters();
+});
+
+loadMoreButton.addEventListener("click", () => {
+    loadCharacters();
 });
 
 function createCharacterCard(character) {
