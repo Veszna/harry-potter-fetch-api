@@ -1,9 +1,19 @@
+
+async function request(path) {
+    const response = await fetch(path);
+
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+    }
+
+    return response.json();
+}
+
 console.log("Hello Harry Potter!");
 
 const cards = document.querySelector("#cards");
 
-fetch("https://hp-api.onrender.com/api/characters")
-    .then((response) => response.json())
+request("https://hp-api.onrender.com/api/characters")
     .then((data) => {
 
         function createCharacterCard(character) {
