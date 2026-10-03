@@ -12,7 +12,22 @@ async function request(path) {
 console.log("Hello Harry Potter!");
 
 const cards = document.querySelector("#cards");
+const loadCharactersButton = document.querySelector("#loadCharacters");
 
+loadCharactersButton.addEventListener("click", async () => {
+    const data = await request(
+        "https://hp-api.onrender.com/api/characters"
+    );
+
+    const characters = data.slice(0, 12);
+
+    cards.innerHTML = "";
+
+    characters.forEach((character) => {
+        const card = createCharacterCard(character);
+        cards.appendChild(card);
+    });
+});
 
 function createCharacterCard(character) {
     // Skapar ett riktigt div-element
@@ -103,6 +118,7 @@ searchForm.addEventListener("submit", async (event) => {
         const data = await request(
             "https://hp-api.onrender.com/api/characters"
         );
+
         const character = data.find(
             (item) => item.name.trim().toLowerCase() === searchTerm
         );
