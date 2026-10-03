@@ -97,6 +97,10 @@ fetch("https://hp-api.onrender.com/api/characters")
             if (character) {
                 const card = createCharacterCard(character);
                 cards.appendChild(card);
+            } else {
+                const errorMessage = document.createElement("p");
+                errorMessage.textContent = "Character not found. Please try another name.";
+                cards.appendChild(errorMessage);
             }
         });
 
