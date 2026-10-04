@@ -21,16 +21,13 @@ body {
     font-family: var(--font-family);
 }
 
+
 img {
-    /* max-width skapar responsiva bilder */
     max-width: 100%;
 }
 
-/* All CSS som står utan media query kommer visas för mobil och 
-uppåt om den inte skrivs över */
 header {
     background-color: var(--primary-color);
-    /* margin-bottom: 2rem; */
     height: 100px;
     display: flex;
     align-items: center;
@@ -40,24 +37,6 @@ header .container {
     align-items: center;
     justify-content: space-between;
     gap: 0;
-}
-
-h1 {
-  font-family: var(--heading-font);
-  color: var(--font-color);
-  font-size: 48px;
-  text-align: center;
-  margin-top: 20px;
-  margin-bottom: 20px;
-  text-shadow: 
-    0px 4px 4px rgba(0, 0, 0, 0.25),   /* Översta lagret */
-    0px 1px 2px rgba(0, 0, 0, 0.30),   /* Mellersta lagret */
-    0px 1px 3px rgba(0, 0, 0, 0.15);   /* Nedersta lagret */
-}
-
-h2 {
-  font-family: var(--heading-font);
-  color: #000;
 }
 
 .mobile-menu-toggle {
@@ -80,13 +59,10 @@ h2 {
 }
 
 .mobile-menu-toggle span {
-    /* Egenskaperna för linjerna */
     width: 24px;
     height: 3px;
     background-color: var(--font-color);
     border-radius: 2px;
-
-    /* För att göra en mjukare övergång */
     transition: all 0.3s;
 }
 
@@ -103,12 +79,10 @@ h2 {
 }
 
 header nav ul {
-    /* Tar bort list item punkten */
     list-style: none;
     display: flex;
     gap: 60px;
 
-    /* Mobile styles för menyn */
     position: fixed;
     top: 0;
     right: -100%;
@@ -121,8 +95,6 @@ header nav ul {
     align-items: center;
     height: 100dvh;
 
-    /* Skapa en mjukare övergång för menyn när den går från 
-right: -100% till 0 */
     transition: right 0.6s;
 }
 
@@ -137,45 +109,152 @@ header nav ul.active {
     }
 
     header nav ul {
-        /* Nollställer fixed position, static är standradvärdet i en webbläsare */
         position: static;
         background-color: transparent;
         flex-direction: row;
 
-        /* Nollställer värdena för mobil som är 100 */
         width: auto;
         height: auto;
     }
 }
 
-/* Dennna är skapad för att kunna återanvändas på fler ställen på hemsidan där man
- vill att innehållet ska hållas centrerat och inte hela vägen ut till skärmens 
- kanter */
+header nav ul li a {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--font-color);
+    text-decoration: none;
+}
+
 .container {
-    /* border: 1px solid yellow; */
-    /* Containern får ALDRIG bli större än 90% av skärmen */
     width: 90%;
-    /* Om skärmen är större än 1240px så får ändå inte 
-    containern bli större än 1240px */
     max-width: 1240px;
-
-    /* Ett sätt att centrera en div */
     margin: 0 auto;
-
-    /* Flex för att kunna hantera kolumner */
     display: flex;
-    /* Column för att de ska lägga sig uppe på varandra */
     flex-direction: column;
     gap: 16px;
 }
 
+.hero-section {
+    background-image: url('../images/train.jpg');
+    background-size: cover;
+    width: 100%;
+    height: 90dvh;
+    /* 6rem = 96px */
+    /* margin-bottom: rem; */
+    display: flex;
+    justify-content: flex-end;
+    /* Flyttar innehållet åt höger */
+    align-items: flex-start;
+    /* Håller innehållet upptill */
+    position: relative;
 
-header nav ul li a {
+    /* background-color: var(--primary-color);
+    color: var(--font-color);
+    padding: 4rem 0;
+    text-align: center; */
+}
+
+.hero-section::after {
+    content: "";
+    height: 50%;
+    width: 100%;
+    background-image: linear-gradient(rgba(228, 234, 242, 0), rgba(254, 236, 200, 1));
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.hero-section .hero-content {
+    width: 100%;
+    color: #000;
+    z-index: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--heading-font);
+    color: var(--font-color);
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-shadow:
+        0px 4px 4px rgba(0, 0, 0, 0.25),
+        /* Översta lagret */
+        0px 1px 2px rgba(0, 0, 0, 0.30),
+        /* Mellersta lagret */
+        0px 1px 3px rgba(0, 0, 0, 0.15);
+    /* Nedersta lagret */
+}
+
+.hero-content h1 {
+    font-size: 64px;
+}
+
+/* .highlight {
+    background-color: yellow;
+    font-weight: bold;
+} */
+
+.hero-content h3 {
+    font-size: 32px;
+    /* 1 rem = 16px, 1.5rem = 24px = 16 + 8 */
+    margin-bottom: 1.5rem;
+}
+
+.hero-content p {
     font-size: 16px;
     font-weight: 500;
-    color: var(--light-blue);
-    /* Tar bort understrecket på länkar */
-    text-decoration: none;
+    /* 3rem = 48px */
+    margin-bottom: 2rem;
+}
+
+/* .hero-content .buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        width: 100%;
+         margin-bottom: 3rem;
+    } */
+
+/* .hero-content .buttons button {      
+        padding: 1rem;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        cursor: pointer;       
+        font-weight: 600;
+        transition: all 0.3s;
+    } */
+
+/* .hero-content .buttons button:hover {
+        transform: translateY(-4px);
+    }
+
+.buttons button.primary-button {
+       background-color: var(--bright-blue);
+       border: 2px solid var(--bright-blue);
+       color: white;
+    }
+
+.buttons button.secondary-button {
+       background-color: transparent;
+       border: 2px solid white;
+       color: white;
+    } */
+
+
+/* DESKTOP overrides för herosektionen */
+@media screen and (min-width: 768px) {
+    .hero-section .hero-content {
+        width: 50%;
+    }
+
+    /* .hero-content .buttons {
+        gap: 2rem;
+        width: 75%;
+    } */
 }
 
 .content-container {
@@ -184,49 +263,38 @@ header nav ul li a {
     margin: 0 auto;
 }
 
-#searchForm {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  margin: 2rem 0 3rem;
+h2 {
+    font-size: 48px;
 }
 
-#searchInput {
-  width: min(100%, 400px);
-  padding: 0.75rem 1rem;
-  border: 2px solid #621A1A;
-  font-family: var(--font-family);
-  font-size: 1rem;
-}
-
-#searchForm button {
-  padding: 0.75rem 1.5rem;
-  border: 2px solid #621A1A;
-  border-radius: 8px;
-  background-color: #621A1A;
-  color: var(--font-color);
-  font-family: var(--font-family);
-  font-size: 1rem;
-  cursor: pointer;
+#cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 280px));
+    justify-content: center;
+    gap: 1.5rem;
 }
 
 .character-card {
     background-color: #FFF3D6;
     border: 3px solid #621A1A;
-    padding: 0;   
+    padding: 0;
     /* innehåll som går ut till kortets kant klipps efter kortets form */
     overflow: hidden;
 }
 
-.character-card h2 {
+.character-card h4 {
     margin: 0.75rem 0 0.5rem;
     font-size: 1.3rem;
-    color: #000;;
+    color: #000;
+    ;
 }
 
 .character-card p {
-    margin: 0.25rem 0;
+    margin: 0.5rem 0;
+    text-align: center;
     font-size: 0.9rem;
+    color: var(--primary-color);
+    font-weight: 500;
 }
 
 .character-card img {
@@ -236,15 +304,35 @@ header nav ul li a {
     object-position: center top;
 }
 
-.details {
-    display: none;
+#searchForm {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 2rem 0 3rem;
 }
 
-#cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 280px));
-    justify-content: center;
-    gap: 1.5rem;
+#searchInput {
+    width: min(100%, 400px);
+    padding: 0.75rem 1rem;
+    border: 2px solid #621A1A;
+    font-family: var(--font-family);
+    font-size: 1rem;
+}
+
+#searchForm button {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #621A1A;
+    border-radius: 8px;
+    background-color: #621A1A;
+    color: var(--font-color);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+
+.details {
+    display: none;
 }
 
 footer {
@@ -259,6 +347,7 @@ footer .container {
     padding: 1rem;
     font-size: 12px;
     color: var(--font-color);
+    text-align: center;
 }
 
 
@@ -267,24 +356,47 @@ footer .container {
     .container {
         flex-direction: row;
     }
+
+    h1, h3 {
+        text-align: left;
+    }
 }
 
-@media screen and (min-width: 1024px) {
-   
-}
+@media screen and (min-width: 1024px) {}
 
 /* Denna CSS:en kommer bara att visas för skärmar som är under 767px */
 @media screen and (max-width: 767px) {
-  h1 {
-    font-size: 36px;
-  }
+    h1 {
+        font-size: 36px;
+    }
 
     #searchForm {
-    flex-direction: column;
-    align-items: center;
-  }
+        flex-direction: column;
+        align-items: center;
+    }
 
-  #searchInput {
-    width: 100%;
-  }
+    #searchInput {
+        width: 100%;
+    }
+}
+
+.spinner {
+    display: none;
+}
+
+.spinner.active {
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin: 2rem auto;
+    border: 4px solid #621A1A;
+    border-top-color: #D9A02E;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }

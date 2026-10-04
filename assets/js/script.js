@@ -17,20 +17,21 @@ let characterCount = 0;
 
 const loadCharactersButton = document.querySelector("#loadCharacters");
 const loadMoreButton = document.querySelector("#loadMore");
+const loading = document.querySelector("#loading");
 
 
 async function loadCharacters() {
-    const data = await request(
-        "https://hp-api.onrender.com/api/characters"
-    );
+    loading.classList.add("active");
+
+    const [data] = await Promise.all([
+        request("https://hp-api.onrender.com/api/characters"),
+        new Promise((resolve) => setTimeout(resolve, 500)),
+    ]);
+
+    loading.classList.remove("active");
 
     const charactersWithImages = data.filter((character) => character.image);
     const characters = charactersWithImages.slice(characterCount, characterCount + 12);
-
-    // if (characters.length === 0) {
-    //     loadMoreButton.disabled = true;
-    //     return;
-    // }
 
     characters.forEach((character) => {
         const card = createCharacterCard(character);
@@ -49,6 +50,10 @@ async function loadCharacters() {
 }
 
 loadCharactersButton.addEventListener("click", () => {
+    cards.innerHTML = "";
+    characterCount = 0;
+    loadMoreButton.disabled = false;
+
     loadCharacters();
 });
 
@@ -76,7 +81,7 @@ function createCharacterCard(character) {
         card.appendChild(noImage);
     }
 
-    const name = document.createElement("h2");
+    const name = document.createElement("h4");
     // Lägger text i elementet
     name.textContent = character.name;
 
@@ -141,13 +146,17 @@ searchForm.addEventListener("submit", async (event) => {
 
     cards.innerHTML = "";
 
+    loading.classList.add("active");
+
     try {
-        const data = await request(
-            "https://hp-api.onrender.com/api/characters"
-        );
+        const [data] = await Promise.all([
+            request(
+                "https://hp-api.onrender.com/api/characters"),
+        new Promise((resolve) => setTimeout(resolve, 500)),
+    ]);
 
         const character = data.find(
-            (item) => item.name.trim().toLowerCase() === searchTerm
+            (item) => item.name.toLowerCase().includes(searchTerm)
         );
 
         if (character) {
@@ -162,5 +171,8 @@ searchForm.addEventListener("submit", async (event) => {
         errorMessage.textContent = "Unable to load characters. Please try again.";
         cards.appendChild(errorMessage);
         console.error("Failed to load characters:", error);
+    }
+    finally {
+        loading.classList.remove("active");
     }
 });

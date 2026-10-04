@@ -11,6 +11,7 @@
 </head>
 
 <body>
+    <!-- HEADER -->
     <header>
         <div class="container">
             <div class="logotype">
@@ -24,40 +25,57 @@
             </button>
             <nav id="mainNav">
                 <ul>
-                    <li><a href="#"></a>Characters</li>
-                    <li><a href="#"></a>Houses</li>
-                    <li><a href="#"></a>About</li>
+                    <li><a href="#">Characters</a></li>
+                    <li><a href="#">Houses</a></li>
+                    <li><a href="#">About</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Take the train </h1>
+            <h3>to magic...</h3>
+            <p>
+                Discover characters, houses, and more from the magical world of Harry Potter.
+            </p>
+        </div>
+    </section>
+
+    <!-- CARD SECTION -->
+
+   <section class="card-section">        
         <div class="content-container">
 
-            <h1>Discover Magic</h1>
+            <h2>Discover Characters</h2>
 
             <form id="searchForm">
                 <input type="text" id="searchInput" placeholder="Search for a character">
                 <button type="submit">Search</button>
             </form>
 
-            <section>
-                <h2>Discover Characters</h2>
+            <section>                
 
-                <button id="loadCharacters">Discover Characters</button>                
+                <button id="loadCharacters">Discover Characters</button>
 
                 <div id="cards"></div>
 
+                <div id="loading" class="spinner"></div>
+
                 <button id="loadMore">Load more</button>
+
             </section>
 
         </div>
-    </main>
+    </section> <!-- .card-section END -->
 
     <footer>
         <div class="container">
+            <p>&copy; 2026 Harry Potter API. All rights reserved.</p>
             <p>Data retrieved from HP-API.</p>
+            <p>Updated: 2026-10-04</p>
         </div>
     </footer>
 
