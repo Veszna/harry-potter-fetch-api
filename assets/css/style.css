@@ -139,19 +139,12 @@ header nav ul li a {
     background-size: cover;
     width: 100%;
     height: 90dvh;
-    /* 6rem = 96px */
-    /* margin-bottom: rem; */
     display: flex;
     justify-content: flex-end;
     /* Flyttar innehållet åt höger */
     align-items: flex-start;
     /* Håller innehållet upptill */
     position: relative;
-
-    /* background-color: var(--primary-color);
-    color: var(--font-color);
-    padding: 4rem 0;
-    text-align: center; */
 }
 
 .hero-section::after {
@@ -167,7 +160,7 @@ header nav ul li a {
 
 .hero-section .hero-content {
     width: 100%;
-    color: #000;
+    color: #FFF;
     z-index: 1;
 }
 
@@ -176,85 +169,35 @@ h2,
 h3,
 h4 {
     font-family: var(--heading-font);
-    color: var(--font-color);
     text-align: center;
     margin-top: 20px;
     margin-bottom: 20px;
-    text-shadow:
-        0px 4px 4px rgba(0, 0, 0, 0.25),
-        /* Översta lagret */
-        0px 1px 2px rgba(0, 0, 0, 0.30),
-        /* Mellersta lagret */
-        0px 1px 3px rgba(0, 0, 0, 0.15);
-    /* Nedersta lagret */
+
 }
 
 .hero-content h1 {
-    font-size: 64px;
+    font-size: 96px;
 }
 
-/* .highlight {
-    background-color: yellow;
-    font-weight: bold;
-} */
-
 .hero-content h3 {
-    font-size: 32px;
+    font-size: 64px;
     /* 1 rem = 16px, 1.5rem = 24px = 16 + 8 */
     margin-bottom: 1.5rem;
 }
 
 .hero-content p {
-    font-size: 16px;
+    font-size: 24px;
     font-weight: 500;
-    /* 3rem = 48px */
-    margin-bottom: 2rem;
+    text-align: center;
+    padding: 20px;
 }
-
-/* .hero-content .buttons {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-        width: 100%;
-         margin-bottom: 3rem;
-    } */
-
-/* .hero-content .buttons button {      
-        padding: 1rem;
-        font-size: 1rem;
-        border-radius: 0.5rem;
-        cursor: pointer;       
-        font-weight: 600;
-        transition: all 0.3s;
-    } */
-
-/* .hero-content .buttons button:hover {
-        transform: translateY(-4px);
-    }
-
-.buttons button.primary-button {
-       background-color: var(--bright-blue);
-       border: 2px solid var(--bright-blue);
-       color: white;
-    }
-
-.buttons button.secondary-button {
-       background-color: transparent;
-       border: 2px solid white;
-       color: white;
-    } */
-
 
 /* DESKTOP overrides för herosektionen */
 @media screen and (min-width: 768px) {
     .hero-section .hero-content {
-        width: 50%;
+        width: 60%;
+        padding-right: 5rem;
     }
-
-    /* .hero-content .buttons {
-        gap: 2rem;
-        width: 75%;
-    } */
 }
 
 .content-container {
@@ -265,6 +208,39 @@ h4 {
 
 h2 {
     font-size: 48px;
+    color: var(--font-color);
+    text-shadow:
+        0px 4px 4px rgba(0, 0, 0, 0.25),
+        /* Översta lagret */
+        0px 1px 2px rgba(0, 0, 0, 0.30),
+        /* Mellersta lagret */
+        0px 1px 3px rgba(0, 0, 0, 0.15);
+    /* Nedersta lagret */
+}
+
+.card-section section {
+    text-align: center;
+}
+
+button {
+    font-family: var(--font-family);
+    color: var(--font-color);
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #621A1A;
+    border: 2px solid #621A1A;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 1rem 0;
+
+}
+
+button:hover {
+    background-color: #D9A02E;
+    border-color: #D9A02E;
+    color: #000;
 }
 
 #cards {
@@ -282,6 +258,13 @@ h2 {
     overflow: hidden;
 }
 
+.character-card img {
+    width: 100%;
+    height: clamp(250px, 30vw, 340px);
+    object-fit: cover;
+    object-position: center top;
+}
+
 .character-card h4 {
     margin: 0.75rem 0 0.5rem;
     font-size: 1.3rem;
@@ -297,12 +280,11 @@ h2 {
     font-weight: 500;
 }
 
-.character-card img {
-    width: 100%;
-    height: clamp(250px, 30vw, 340px);
-    object-fit: cover;
-    object-position: center top;
+.character-card button {
+    font-size: 14px;
+    padding: 8px 16px;
 }
+
 
 #searchForm {
     display: flex;
@@ -322,12 +304,8 @@ h2 {
 #searchForm button {
     padding: 0.75rem 1.5rem;
     border: 2px solid #621A1A;
-    border-radius: 8px;
-    background-color: #621A1A;
-    color: var(--font-color);
-    font-family: var(--font-family);
     font-size: 1rem;
-    cursor: pointer;
+    margin: 0;
 }
 
 
@@ -357,12 +335,24 @@ footer .container {
         flex-direction: row;
     }
 
-    h1, h3 {
+    h1,
+    h3 {
         text-align: left;
+    }
+
+    .hero-content p {
+        text-align: left;
+        padding-left: 10rem;
+
     }
 }
 
-@media screen and (min-width: 1024px) {}
+@media screen and (min-width: 1024px) {
+    .hero-content p {
+        text-align: left;
+        padding-left: 20rem;
+    }
+}
 
 /* Denna CSS:en kommer bara att visas för skärmar som är under 767px */
 @media screen and (max-width: 767px) {

@@ -38,10 +38,12 @@ async function loadCharacters() {
         cards.appendChild(card);
     });
 
+    loadMoreButton.hidden = false;
+
     characterCount += 12;
 
     if (characters.length < 12) {
-        loadMoreButton.disabled = true;
+        loadMoreButton.hidden = true;
 
         const endMessage = document.createElement("p");
         endMessage.textContent = "You have discovered all available characters.";
@@ -105,22 +107,39 @@ function createCharacterCard(character) {
 
     const details = document.createElement("div");
     details.classList.add("details");
+    details.style.display = "none";
 
     const actor = document.createElement("p");
 
-    actor.textContent = character.actor;
+    const actorLabel = document.createElement("strong");
+    actorLabel.textContent = "Actor: ";
+
+    actor.appendChild(actorLabel);
+    actor.append(character.actor);
 
     const species = document.createElement("p");
 
-    species.textContent = character.species;
+    const speciesLabel = document.createElement("strong");
+    speciesLabel.textContent = "Species: ";
+
+    species.appendChild(speciesLabel);
+    species.append(character.species);
 
     const patronus = document.createElement("p");
 
-    patronus.textContent = character.patronus;
+    const patronusLabel = document.createElement("strong");
+    patronusLabel.textContent = "Patronus: ";
+
+    patronus.appendChild(patronusLabel);
+    patronus.append(character.patronus || "Not known");
 
     const ancestry = document.createElement("p");
 
-    ancestry.textContent = character.ancestry;
+    const ancestryLabel = document.createElement("strong");
+    ancestryLabel.textContent = "Ancestry: ";
+
+    ancestry.appendChild(ancestryLabel);
+    ancestry.append(character.ancestry || "Not known");
 
 
     // Placerar elementet på sidan            ;
@@ -152,8 +171,8 @@ searchForm.addEventListener("submit", async (event) => {
         const [data] = await Promise.all([
             request(
                 "https://hp-api.onrender.com/api/characters"),
-        new Promise((resolve) => setTimeout(resolve, 500)),
-    ]);
+            new Promise((resolve) => setTimeout(resolve, 500)),
+        ]);
 
         const character = data.find(
             (item) => item.name.toLowerCase().includes(searchTerm)
