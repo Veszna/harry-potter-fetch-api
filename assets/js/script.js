@@ -18,7 +18,23 @@ let characterCount = 0;
 const loadCharactersButton = document.querySelector("#loadCharacters");
 const loadMoreButton = document.querySelector("#loadMore");
 const loading = document.querySelector("#loading");
+const charactersTab = document.querySelector("#charactersTab");
+const housesTab = document.querySelector("#housesTab");
 
+function selectTab(selectedTab) {
+    charactersTab.classList.remove("active");
+    housesTab.classList.remove("active");
+
+    selectedTab.classList.add("active");
+}
+
+charactersTab.addEventListener("click", () => {
+    selectTab(charactersTab);
+});
+
+housesTab.addEventListener("click", () => {
+    selectTab(housesTab);
+});
 
 async function loadCharacters() {
     loading.classList.add("active");
@@ -162,6 +178,8 @@ searchForm.addEventListener("submit", async (event) => {
 
     const searchInput = document.querySelector("#searchInput");
     const searchTerm = searchInput.value.trim().toLowerCase();
+
+    loadMoreButton.hidden = true;
 
     cards.innerHTML = "";
 

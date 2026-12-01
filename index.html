@@ -37,7 +37,7 @@
     <section class="hero-section">
         <div class="hero-content">
             <h1>Take the train </h1>
-            <h3>...to magic</h3>
+            <h3><span>...to</span> magic</h3>
             <p>
                 Discover characters, houses, and more from the magical world of Harry Potter.
             </p>
@@ -46,17 +46,22 @@
 
     <!-- CARD SECTION -->
 
-   <section class="card-section">        
+    <section class="card-section">
         <div class="content-container">
 
-            <h2>Discover Characters</h2>
+            <h2>Discover Magic</h2>
+
+            <div class="discovery-tabs">
+                <button id="charactersTab" class="active">Characters</button>
+                <button id="housesTab">Houses</button>
+            </div>
 
             <form id="searchForm">
                 <input type="text" id="searchInput" placeholder="Search for a character">
                 <button type="submit">Search</button>
             </form>
 
-            <section>                
+            <section>
 
                 <button id="loadCharacters">Discover Characters</button>
 
@@ -73,8 +78,8 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Harry Potter API. All rights reserved.</p>
             <p>Data retrieved from HP-API.</p>
+            <p>&copy; 2026 Harry Potter API. All rights reserved.</p>
             <p>Updated: 2026-10-04</p>
         </div>
     </footer>
