@@ -33,7 +33,7 @@ header {
     align-items: center;
 }
 
-header .container {    
+header .container {
     align-items: center;
     justify-content: space-between;
     gap: 0;
@@ -124,7 +124,7 @@ header nav ul li a {
 }
 
 .container {
-    width: 97%;    
+    width: 97%;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -178,7 +178,7 @@ h4 {
 }
 
 .hero-content h3 {
-    font-size: 64px;     
+    font-size: 64px;
 }
 
 .hero-content h3 span {
@@ -192,11 +192,31 @@ h4 {
     padding: 20px;
 }
 
+.explore-button {
+    position: absolute;
+    bottom: 4rem;
+    right: 50%;
+    transform: translateX(50%);
+    z-index: 2;
+
+    font-size: 1.2rem;
+    padding: 14px 24px;
+}
+
 /* DESKTOP overrides för herosektionen */
 @media screen and (min-width: 768px) {
     .hero-section .hero-content {
         width: 60%;
         padding-right: 5rem;
+    }
+
+     .explore-button {
+        bottom: 6rem;
+        right: 15rem;
+        transform: none;
+
+        font-size: 1.4rem;
+        padding: 20px 30px;
     }
 }
 
@@ -223,6 +243,10 @@ h2 {
     text-align: center;
 }
 
+#housesContent {
+    text-align: center;
+}
+
 .discovery-tabs {
     display: flex;
     justify-content: center;
@@ -243,6 +267,53 @@ h2 {
 .discovery-tabs button.active {
     background-color: #621A1A;
     color: var(--font-color);
+}
+
+.house-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.house-button {
+    min-width: 180px;
+    padding: 1rem 2rem;
+    border: 2px solid;
+    font-family: var(--heading-font);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.house-button:hover {
+    transform: translateY(-4px);
+}
+
+.house-button[data-house="Gryffindor"] {
+    background-color: #740001;
+    color: #D3A625;
+    border-color: #D3A625;
+}
+
+.house-button[data-house="Slytherin"] {
+    background-color: #1A472A;
+    color: #FFFFFF;
+    border-color: #AAAAAA;
+}
+
+.house-button[data-house="Ravenclaw"] {
+    background-color: #0E1A40;
+    color: #CD7F32;
+    border-color: #CD7F32;
+}
+
+.house-button[data-house="Hufflepuff"] {
+    background-color: #ECB939;
+    color: #1A1A1A;
+    border-color: #1A1A1A;
 }
 
 button {
@@ -266,7 +337,8 @@ button:hover {
     color: #000;
 }
 
-#cards {
+#cards,
+#houseCards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 280px));
     justify-content: center;

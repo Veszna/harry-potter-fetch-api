@@ -15,17 +15,50 @@ const cards = document.querySelector("#cards");
 
 let characterCount = 0;
 
+let allCharacters = [];
+
+async function getAllCharacters() {
+    if (allCharacters.length === 0) {
+        allCharacters = await request("https://hp-api.onrender.com/api/characters");
+    }
+
+    return allCharacters;
+}
+
 const loadCharactersButton = document.querySelector("#loadCharacters");
 const loadMoreButton = document.querySelector("#loadMore");
 const loading = document.querySelector("#loading");
+const houseLoading = document.querySelector("#houseLoading");
 const charactersTab = document.querySelector("#charactersTab");
 const housesTab = document.querySelector("#housesTab");
+const charactersContent = document.querySelector("#charactersContent");
+const housesContent = document.querySelector("#housesContent");
+const houseButtons = document.querySelectorAll(".house-button");
+const houseCards = document.querySelector("#houseCards");
+const exploreButton = document.querySelector("#exploreButton");
+const discoverMagic = document.querySelector("#discoverMagic");
+
+houseButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const selectedHouse = button.dataset.house;
+        showHouseCharacters(selectedHouse);
+    });
+});
+
+exploreButton.addEventListener("click", () => {
+    discoverMagic.scrollIntoView({
+        behavior: "smooth",
+    });
+});
 
 function selectTab(selectedTab) {
     charactersTab.classList.remove("active");
     housesTab.classList.remove("active");
 
     selectedTab.classList.add("active");
+
+    charactersContent.hidden = selectedTab === housesTab;
+    housesContent.hidden = selectedTab === charactersTab;
 }
 
 charactersTab.addEventListener("click", () => {
@@ -40,13 +73,13 @@ async function loadCharacters() {
     loading.classList.add("active");
 
     const [data] = await Promise.all([
-        request("https://hp-api.onrender.com/api/characters"),
+        getAllCharacters(),
         new Promise((resolve) => setTimeout(resolve, 500)),
     ]);
 
     loading.classList.remove("active");
 
-    const charactersWithImages = data.filter((character) => character.image);
+    const charactersWithImages = allCharacters.filter((character) => character.image);
     const characters = charactersWithImages.slice(characterCount, characterCount + 12);
 
     characters.forEach((character) => {
@@ -110,15 +143,31 @@ function createCharacterCard(character) {
     const readMoreButton = document.createElement("button");
     readMoreButton.textContent = "Read more";
 
-    readMoreButton.addEventListener("click", () => {
+    readMoreButton.addEventListener("click", async () => {
+
         if (details.style.display === "none") {
-            details.style.display = "block";
-            readMoreButton.textContent = "Close";
+            try {
+                const characterUrl = `https://hp-api.onrender.com/api/character/${character.id}`;
+                const characterData = await request(characterUrl);
+                const characterDetails = characterData[0];
+
+                actorValue.textContent = characterDetails.actor || "Not known";
+                speciesValue.textContent = characterDetails.species || "Not known";
+                patronusValue.textContent = characterDetails.patronus || "Not known";
+                ancestryValue.textContent = characterDetails.ancestry || "Not known";
+
+                details.style.display = "block";
+                readMoreButton.textContent = "Close";
+            } catch (error) {
+                console.log(error);
+                details.textContent = "Could not load character details. Please try again.";
+                details.style.display = "block";
+                readMoreButton.textContent = "Close";
+            }
         } else {
             details.style.display = "none";
             readMoreButton.textContent = "Read more";
         }
-
     });
 
     const details = document.createElement("div");
@@ -130,32 +179,40 @@ function createCharacterCard(character) {
     const actorLabel = document.createElement("strong");
     actorLabel.textContent = "Actor: ";
 
+    const actorValue = document.createElement("span");
+
     actor.appendChild(actorLabel);
-    actor.append(character.actor);
+    actor.appendChild(actorValue);
 
     const species = document.createElement("p");
 
     const speciesLabel = document.createElement("strong");
     speciesLabel.textContent = "Species: ";
 
+    const speciesValue = document.createElement("span");
+
     species.appendChild(speciesLabel);
-    species.append(character.species);
+    species.appendChild(speciesValue);
 
     const patronus = document.createElement("p");
 
     const patronusLabel = document.createElement("strong");
     patronusLabel.textContent = "Patronus: ";
 
+    const patronusValue = document.createElement("span");
+
     patronus.appendChild(patronusLabel);
-    patronus.append(character.patronus || "Not known");
+    patronus.appendChild(patronusValue);
 
     const ancestry = document.createElement("p");
 
     const ancestryLabel = document.createElement("strong");
     ancestryLabel.textContent = "Ancestry: ";
 
+    const ancestryValue = document.createElement("span");
+
     ancestry.appendChild(ancestryLabel);
-    ancestry.append(character.ancestry || "Not known");
+    ancestry.appendChild(ancestryValue);
 
 
     // Placerar elementet på sidan            ;
@@ -169,6 +226,25 @@ function createCharacterCard(character) {
     details.appendChild(ancestry);
 
     return card;
+}
+
+async function showHouseCharacters(house) {
+    houseLoading.classList.add("active");
+
+    const characters = await getAllCharacters();
+
+    houseLoading.classList.remove("active");
+
+    houseCards.innerHTML = "";
+
+    const filteredCharacters = characters.filter((character) => {
+        return character.house === house && character.image;
+    });
+
+    filteredCharacters.forEach((character) => {
+        const card = createCharacterCard(character);
+        houseCards.appendChild(card);
+    });
 }
 
 const searchForm = document.querySelector("#searchForm");

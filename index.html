@@ -42,11 +42,15 @@
                 Discover characters, houses, and more from the magical world of Harry Potter.
             </p>
         </div>
+
+        <button id="exploreButton" class="explore-button">
+            Explore Magic
+        </button>
     </section>
 
     <!-- CARD SECTION -->
 
-    <section class="card-section">
+    <section class="card-section" id="discoverMagic">
         <div class="content-container">
 
             <h2>Discover Magic</h2>
@@ -56,22 +60,39 @@
                 <button id="housesTab">Houses</button>
             </div>
 
-            <form id="searchForm">
-                <input type="text" id="searchInput" placeholder="Search for a character">
-                <button type="submit">Search</button>
-            </form>
+            <div id="charactersContent">
 
-            <section>
+                <form id="searchForm">
+                    <input type="text" id="searchInput" placeholder="Search for a character">
+                    <button type="submit">Search</button>
+                </form>
 
-                <button id="loadCharacters">Discover Characters</button>
+                <section>
 
-                <div id="cards"></div>
+                    <button id="loadCharacters">Discover Characters</button>
 
-                <div id="loading" class="spinner"></div>
+                    <div id="cards"></div>
 
-                <button id="loadMore" hidden>Load more</button>
+                    <div id="loading" class="spinner"></div>
 
-            </section>
+                    <button id="loadMore" hidden>Load more</button>
+
+                </section>
+
+            </div>
+
+            <div id="housesContent" hidden>
+                <div class="house-options">
+                    <button class="house-button" data-house="Gryffindor">Gryffindor</button>
+                    <button class="house-button" data-house="Slytherin">Slytherin</button>
+                    <button class="house-button" data-house="Ravenclaw">Ravenclaw</button>
+                    <button class="house-button" data-house="Hufflepuff">Hufflepuff</button>
+                </div>
+
+                <div id="houseLoading" class="spinner"></div>
+
+                <div id="houseCards"></div>
+            </div>
 
         </div>
     </section> <!-- .card-section END -->
