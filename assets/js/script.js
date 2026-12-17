@@ -9,8 +9,6 @@ async function request(path) {
     return response.json();
 }
 
-console.log("Hello Harry Potter!");
-
 const cards = document.querySelector("#cards");
 
 let characterCount = 0;
@@ -72,7 +70,7 @@ housesTab.addEventListener("click", () => {
 async function loadCharacters() {
     loading.classList.add("active");
 
-    const [data] = await Promise.all([
+    await Promise.all([
         getAllCharacters(),
         new Promise((resolve) => setTimeout(resolve, 500)),
     ]);
@@ -95,7 +93,7 @@ async function loadCharacters() {
         loadMoreButton.hidden = true;
 
         const endMessage = document.createElement("p");
-        endMessage.textContent = "You have discovered all available characters.";
+        endMessage.textContent = "You've discovered all the available characters with images.";
         cards.appendChild(endMessage);
     }
 }
@@ -141,15 +139,22 @@ function createCharacterCard(character) {
     house.textContent = character.house;
 
     const readMoreButton = document.createElement("button");
+    let characterDetailsLoaded = false;
     readMoreButton.textContent = "Read more";
 
     readMoreButton.addEventListener("click", async () => {
 
         if (details.style.display === "none") {
+            if (characterDetailsLoaded) {
+                details.style.display = "block";
+                readMoreButton.textContent = "Close";
+                return;
+            }
             try {
                 const characterUrl = `https://hp-api.onrender.com/api/character/${character.id}`;
                 const characterData = await request(characterUrl);
                 const characterDetails = characterData[0];
+                characterDetailsLoaded = true;
 
                 actorValue.textContent = characterDetails.actor || "Not known";
                 speciesValue.textContent = characterDetails.species || "Not known";
@@ -263,17 +268,18 @@ searchForm.addEventListener("submit", async (event) => {
 
     try {
         const [data] = await Promise.all([
-            request(
-                "https://hp-api.onrender.com/api/characters"),
+            getAllCharacters(),
             new Promise((resolve) => setTimeout(resolve, 500)),
         ]);
 
-        const character = data.find(
+        const characters = data.filter(
             (item) => item.name.toLowerCase().includes(searchTerm)
         );
 
-        if (character) {
-            cards.appendChild(createCharacterCard(character));
+        if (characters.length > 0) {
+            characters.forEach((character) => {
+                cards.appendChild(createCharacterCard(character));
+            });
         } else {
             const errorMessage = document.createElement("p");
             errorMessage.textContent = "Character not found. Please try another name.";
